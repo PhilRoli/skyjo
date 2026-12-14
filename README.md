@@ -2,7 +2,7 @@
 
 Skyjo im Browser für 2 bis 8 Spieler. Beitritt per 4-stelligem Raumcode, ohne Account.
 
-Live: https://skyjo.rolinek.at
+Live: https://games.rolinek.at/skyjo/
 
 ## Funktionen
 
