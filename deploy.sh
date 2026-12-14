@@ -21,4 +21,4 @@ rsync -az --delete \
 echo "→ Rebuilding and restarting..."
 ssh "$REMOTE" "cd $REMOTE_DIR && APP_VERSION=$VERSION docker compose up -d --build"
 
-echo "✓ Deployed $VERSION — https://skyjo.rolinek.at"
+echo "✓ Deployed $VERSION — https://games.rolinek.at/skyjo/"
