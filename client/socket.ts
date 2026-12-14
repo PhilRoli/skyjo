@@ -1,6 +1,6 @@
 import { io } from 'socket.io-client';
 
-export const socket = io();
+export const socket = io({ path: `${import.meta.env.BASE_URL}socket.io` });
 
 export function request<T extends object = Record<string, never>>(
   event: string,

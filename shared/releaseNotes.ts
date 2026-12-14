@@ -9,6 +9,14 @@ export interface ReleaseNote {
 /** Newest first. Shown in the app when clicking the version. Every entry needs German and English. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.8.3',
+    title: { de: 'Neue Adresse', en: 'New address' },
+    items: {
+      de: ['Skyjo ist jetzt unter games.rolinek.at/skyjo erreichbar, alte Links leiten weiter.', 'Name, Sprache und Animationen müssen einmal neu eingestellt werden.'],
+      en: ['Skyjo now lives at games.rolinek.at/skyjo, old links redirect.', 'Name, language and animations need to be set once more.'],
+    },
+  },
+  {
     version: '1.8.2',
     title: { de: 'Wartung und Updates', en: 'Maintenance and updates' },
     items: {
