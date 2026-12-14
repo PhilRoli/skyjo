@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   root: 'client',
+  base: '/skyjo/',
   plugins: [react()],
   define: { __APP_VERSION__: JSON.stringify(process.env.APP_VERSION || 'dev') },
   build: {
@@ -20,6 +21,6 @@ export default defineConfig({
   },
   server: {
     fs: { allow: ['..'] },
-    proxy: { '/socket.io': { target: 'http://localhost:4400', ws: true } },
+    proxy: { '/skyjo/socket.io': { target: 'http://localhost:4400', ws: true, rewrite: (p) => p.replace(/^\/skyjo/, '') } },
   },
 });

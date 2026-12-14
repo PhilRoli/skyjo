@@ -44,4 +44,16 @@ describe('client bundle', () => {
       for (const m of markers) expect(text.includes(m), `${m} in ${f}`).toBe(false);
     }
   });
+  it('a built client/dist (if present) is served under /skyjo/', () => {
+    const dist = join(ROOT, 'client/dist');
+    if (!existsSync(dist)) return;
+    const html = readFileSync(join(dist, 'index.html'), 'utf8');
+    expect(html).toContain('src="/skyjo/assets/');
+    expect(html).toContain('href="/skyjo/manifest.webmanifest"');
+    expect(html).not.toContain('src="/assets/');
+    const manifest = JSON.parse(readFileSync(join(dist, 'manifest.webmanifest'), 'utf8'));
+    expect(manifest.start_url).toBe('./');
+    expect(manifest.scope).toBe('./');
+    for (const icon of manifest.icons) expect(icon.src.startsWith('/')).toBe(false);
+  });
 });

@@ -1,3 +1,4 @@
+import { inviteUrl } from '../invite';
 import { useState } from 'react';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -35,7 +36,7 @@ export function Lobby({ state, onStart, onRemove, onTarget, onAddBot, onLeave }:
   const { room, me } = state;
   const isHost = room.hostId === me;
   const copyLink = () => {
-    void navigator.clipboard?.writeText(`${location.origin}/?raum=${room.code}`);
+    void navigator.clipboard?.writeText(inviteUrl(location.origin, import.meta.env.BASE_URL, room.code));
   };
   return (
     <Stack spacing={2} sx={{ mt: 4 }}>
