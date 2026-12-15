@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
@@ -36,6 +37,9 @@ export function Home({ initialCode, onCreate, onJoin }: Props) {
   const nameOk = name.trim().length > 0;
   return (
     <Stack spacing={3} sx={{ mt: 6 }}>
+      <Button component="a" href="/" color="inherit" startIcon={<ArrowBackIcon />} sx={{ alignSelf: 'flex-start' }}>
+        {t('home.back')}
+      </Button>
       <Typography variant="h3" component="h1" sx={{ fontWeight: 800 }}>
         Skyjo
       </Typography>
