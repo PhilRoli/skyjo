@@ -23,16 +23,19 @@ describe('release notes', () => {
   });
 
   it('announces the extreme bot in 1.8.0', () => {
-    expect(RELEASE_NOTES[3].version).toBe('1.8.0');
-    expect(RELEASE_NOTES[3].items.de.join(' ')).toMatch(/Extrem/);
-    expect(RELEASE_NOTES[3].items.en.join(' ')).toMatch(/Extreme/);
+    const r = RELEASE_NOTES.find((n) => n.version === '1.8.0')!;
+    expect(r.items.de.join(' ')).toMatch(/Extrem/);
+    expect(r.items.en.join(' ')).toMatch(/Extreme/);
   });
 
   it('has the spectator and bot release as 1.3.0 below 1.3.1 and everything before it as 1.2.0', () => {
-    expect(RELEASE_NOTES.map((r) => r.version).slice(0, 17)).toEqual(['1.8.3', '1.8.2', '1.8.1', '1.8.0', '1.7.0', '1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.1', '1.5.0', '1.4.0', '1.3.1', '1.3.0', '1.2.0']);
-    expect(RELEASE_NOTES[15].items.de.join(' ')).toMatch(/Zuschauer/);
-    expect(RELEASE_NOTES[15].items.de.join(' ')).toMatch(/Bot/);
-    expect(RELEASE_NOTES[15].items.en.join(' ')).toMatch(/spectator/i);
-    expect(RELEASE_NOTES[15].items.en.join(' ')).toMatch(/bot/i);
+    const versions = RELEASE_NOTES.map((r) => r.version);
+    const from = versions.indexOf('1.8.3');
+    expect(versions.slice(from, from + 17)).toEqual(['1.8.3', '1.8.2', '1.8.1', '1.8.0', '1.7.0', '1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.1', '1.5.0', '1.4.0', '1.3.1', '1.3.0', '1.2.0']);
+    const r = RELEASE_NOTES[from + 15];
+    expect(r.items.de.join(' ')).toMatch(/Zuschauer/);
+    expect(r.items.de.join(' ')).toMatch(/Bot/);
+    expect(r.items.en.join(' ')).toMatch(/spectator/i);
+    expect(r.items.en.join(' ')).toMatch(/bot/i);
   });
 });
