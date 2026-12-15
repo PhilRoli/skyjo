@@ -9,6 +9,14 @@ export interface ReleaseNote {
 /** Newest first. Shown in the app when clicking the version. Every entry needs German and English. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.8.4',
+    title: { de: 'Zurück zu den Spielen', en: 'Back to games' },
+    items: {
+      de: ['Auf der Startseite führt ein Button zurück zur Spieleübersicht.'],
+      en: ['The home screen has a button back to the games overview.'],
+    },
+  },
+  {
     version: '1.8.3',
     title: { de: 'Neue Adresse', en: 'New address' },
     items: {
