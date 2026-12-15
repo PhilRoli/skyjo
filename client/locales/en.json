@@ -59,6 +59,7 @@
     "switchEn": "English"
   },
   "home": {
+    "back": "Back to games",
     "name": "Name",
     "create": "Create room",
     "join": "Join",
